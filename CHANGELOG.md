@@ -4,6 +4,17 @@ El número de versión es el mismo que `CACHE_VERSION` en `sw.js`.
 En cada actualización hay que subir ese número para que los usuarios
 reciban el aviso de "nueva versión disponible".
 
+## v28 — 5 dic 2026
+- **"Consigna de equipaje" pasa a "Consigna / Enviar equipaje"** (Luggage
+  Storage / Send Luggage). Dentro hay dos partes bien separadas, cada una
+  con su cabecera, su color y sus consejos: 🧳 Consigna de equipaje (las 4
+  opciones de siempre, en ámbar) y 🚚 Enviar equipaje (Yamato y la guía del
+  formulario, en rosa). Arriba, dos botones llevan directamente a cada parte.
+- Las páginas de Cómo moverse admiten ahora `parts` en `data.js` para
+  dividir una ficha en bloques. Las demás fichas no cambian.
+- El buscador encuentra la parte de envío ("send luggage", "yamato",
+  "enviar maleta").
+
 ## v27 — 5 dic 2026
 - **Guía del formulario de Yamato.** En Cómo moverse → Consigna de equipaje
   hay una quinta tarjeta, "Yamato: envíala a tu siguiente hotel", con dos

@@ -788,21 +788,34 @@ function renderGetAroundList(){
   setScreen(`<div class="pg"><button class="bk" onclick="showHome()"><i class="ti ti-arrow-left"></i> Home</button><div class="ptitle" style="color:#ffaa00">Get <span style="color:#fff">Around</span></div><div class="psub">Metro · JR · Shinkansen · Bike · Luggage</div><div class="atabs">${tabs}</div>${cards}</div>`);
 }
 
-function showGetAroundDetail(id){
-  const g=GETAROUND.find(x=>x.id===id);
-  let html=`<div class="gad"><button class="bk" onclick="showGetAroundList()"><i class="ti ti-arrow-left"></i> Get Around</button><div class="gad-hero"><div class="gad-icon-big">${g.icon}</div><div class="gad-titles"><div class="gad-kanji">${g.kanji}</div><div class="gad-name">${g.name}</div></div></div>`;
-  if(g.sections){g.sections.forEach(s=>{html+=`<div class="section-block"><div class="section-title">${s.title}</div><div class="section-body">${s.body}</div></div>`;});}
-  if(g.subsection){
-    const sub=g.subsection;
-    html+=`<div class="subsec-title">${sub.title}</div>`;
+function gaSubHtml(sub){
+  let html='';
+  if(sub.title)html+=`<div class="subsec-title">${sub.title}</div>`;
     if(sub.body)html+=`<div class="section-body" style="padding:0 4px 10px;color:#a0a0b0;font-size:12px;line-height:1.65">${sub.body}</div>`;
     if(sub.facts)html+=`<div class="facts-grid">${sub.facts.map(f=>`<div class="fact-row"><span class="fact-label">${f.label}</span><span class="fact-value">${f.value}</span></div>`).join('')}</div>`;
     if(sub.worth_it)html+=`<div class="section-block" style="background:rgba(255,170,0,0.08);border-color:rgba(255,170,0,0.25)"><div class="section-title">Is it worth it?</div><div class="section-body">${sub.worth_it}</div></div>`;
     if(sub.extra)html+=`<div class="section-block" style="background:rgba(255,51,102,0.08);border-color:rgba(255,51,102,0.22)"><div class="section-body" style="color:#d0a8b0">${sub.extra}</div></div>`;
     if(sub.buy)html+=`<div class="section-block"><div class="section-title">Where to buy</div><div class="section-body">${sub.buy}</div></div>`;
     if(sub.options){sub.options.forEach(opt=>{html+=`<div class="option-card"><div class="option-name">${opt.name}</div><div class="option-area">${opt.area}</div><div class="option-price">${opt.price}</div><div class="option-desc">${opt.desc}</div>`;if(opt.links)html+=`<div class="link-group">${opt.links.map(l=>`<a class="link-btn am" href="${l.url}" target="_blank" rel="noopener"><i class="ti ${getLinkIcon(l.label)}"></i><span class="link-btn-text">${l.label}</span><i class="ti ti-external-link link-btn-arr"></i></a>`).join('')}</div>`;html+=`</div>`;});}
+    return html;
+}
+function gaTipsHtml(tips){
+  if(!tips||!tips.length)return '';
+  return `<div class="tips-block"><div class="tips-title"><i class="ti ti-bulb"></i> Pro tips</div><ul class="tips-list">${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+}
+function showGetAroundDetail(id){
+  const g=GETAROUND.find(x=>x.id===id);
+  let html=`<div class="gad"><button class="bk" onclick="showGetAroundList()"><i class="ti ti-arrow-left"></i> Get Around</button><div class="gad-hero"><div class="gad-icon-big">${g.icon}</div><div class="gad-titles"><div class="gad-kanji">${g.kanji}</div><div class="gad-name">${g.name}</div></div></div>`;
+  if(g.sections){g.sections.forEach(s=>{html+=`<div class="section-block"><div class="section-title">${s.title}</div><div class="section-body">${s.body}</div></div>`;});}
+  if(g.subsection)html+=gaSubHtml(g.subsection);
+  if(g.parts&&g.parts.length){
+    html+=`<div class="ga-jump">${g.parts.map((p,i)=>`<button class="ga-jump-btn am ${p.theme||''}" onclick="document.getElementById('ga-part-${i}').scrollIntoView({behavior:'smooth',block:'start'})"><span>${p.icon||''}</span>${p.name}</button>`).join('')}</div>`;
+    g.parts.forEach((p,i)=>{
+      html+=`<section class="ga-part ${p.theme||''}" id="ga-part-${i}"><div class="ga-part-head"><div class="ga-part-ic">${p.icon||''}</div><div><div class="ga-part-kanji">${p.kanji||''}</div><div class="ga-part-name">${p.name}</div></div></div>`;
+      html+=gaSubHtml(p)+gaTipsHtml(p.tips)+`</section>`;
+    });
   }
-  if(g.tips&&g.tips.length){html+=`<div class="tips-block"><div class="tips-title"><i class="ti ti-bulb"></i> Pro tips</div><ul class="tips-list">${g.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;}
+  html+=gaTipsHtml(g.tips);
   if(g.links&&g.links.length){html+=`<div class="link-group" style="margin-top:14px">${g.links.map(l=>`<a class="link-btn am" href="${l.url}" target="_blank" rel="noopener"><i class="ti ${getLinkIcon(l.label)}"></i><span class="link-btn-text">${l.label}</span><i class="ti ti-external-link link-btn-arr"></i></a>`).join('')}</div>`;}
   html+=`</div>`;
   setScreen(html);
@@ -3030,7 +3043,7 @@ const SEARCH_PAGES=[
   {name:'Cheapest izakayas',icon:'🍻',desc:'The cheapest izakayas in Tokyo — beer, sake and small plates.',onclick:'showIzakayaList()',kw:'izakaya bar beer sake cheap drink nomihodai pub alcohol highball chuhai night out yakitori'},
   {name:'Weird & friki restaurants',icon:'👹',desc:'Themed cafes and restaurants — ninja, vampire, retro gaming and more.',onclick:'showFrikiList()',kw:'themed theme cafe weird friki quirky maid ninja robot anime manga otaku gaming arcade cosplay kawaii akihabara'},
   {name:'Free things to do',icon:'🎟️',desc:'Observatories, shows, sumo training and free walking tours.',onclick:'showFreeList()',kw:'free cheap budget gratis nothing views observatory viewpoint tour sumo museum no money'},
-  {name:'Get around Tokyo',icon:'🚇',desc:'Metro, JR, Shinkansen, bicycles and luggage storage.',onclick:'showGetAroundList()',kw:'transport transportation get around metro subway train jr yamanote shinkansen bullet suica pasmo ic card ticket pass bus taxi airport narita haneda luggage locker storage bike bicycle last train'},
+  {name:'Get around Tokyo',icon:'🚇',desc:'Metro, JR, Shinkansen, bicycles and luggage storage.',onclick:'showGetAroundList()',kw:'transport transportation get around metro subway train jr yamanote shinkansen bullet suica pasmo ic card ticket pass bus taxi airport narita haneda luggage locker storage send luggage ship suitcase yamato takkyubin hands-free bike bicycle last train'},
   {name:'Tokyo Route',icon:'🧭',desc:'Search train and metro routes across Tokyo — like Google Maps, made for Tokyo.',onclick:"window.open(ROUTE_APP_URL,'_blank','noopener')",kw:'route routes directions how to get there journey planner trip planner navigation maps google maps metro subway train station transfer platform exit last train ruta rutas como llegar trayecto'},
   {name:'Day trips',icon:'🗾',desc:'Kamakura, Fuji, Hakone, Nikko and more — one day away from Tokyo.',onclick:'showTripsList()',kw:'day trip trips escape excursion outside kamakura fuji hakone nikko kawagoe takao onsen hot spring mountain hiking beach'},
   {name:'Official travel guide',icon:'📘',desc:'Tokyo’s official guidebook — 5 languages, maps and discount spots.',onclick:'showGuides()',kw:'guide guidebook travel guide tourist tourism official pdf brochure booklet book map maps discount coupon download tcvb go tokyo guia turistica guida turistica guide touristique reisefuhrer'},
@@ -3070,7 +3083,7 @@ const SEARCH_PAGE_KW_ES={
   'showIzakayaList()':'izakaya bar cerveza barato copas',
   'showFrikiList()':'tematico raro friki cafeteria restaurante',
   'showFreeList()':'gratis gratuito barato planes que hacer',
-  'showGetAroundList()':'transporte moverse tren metro billete tarjeta bici equipaje consigna',
+  'showGetAroundList()':'transporte moverse tren metro billete tarjeta bici equipaje consigna enviar maleta envio yamato',
   'showTripsList()':'excursion escapada viaje montana onsen',
   'showGuides()':'guia oficial folleto mapa descuento',
   'showExplore()':'explorar barrios que ver visitar',
@@ -3105,7 +3118,7 @@ const SEARCH_PAGE_KW_FR={
   'showIzakayaList()':'izakaya bar biere pas cher verre',
   'showFrikiList()':'theme insolite geek cafe restaurant',
   'showFreeList()':'gratuit pas cher que faire activites',
-  'showGetAroundList()':'transport se deplacer train metro billet carte velo bagages consigne',
+  'showGetAroundList()':'transport se deplacer train metro billet carte velo bagages consigne envoyer valise envoi yamato',
   'showTripsList()':'excursion escapade voyage montagne onsen',
   'showGuides()':'guide officiel brochure carte reduction',
   'showExplore()':'explorer quartiers que voir visiter',

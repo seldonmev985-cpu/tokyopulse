@@ -5,7 +5,7 @@
 
 // Bump this version any time you update index.html, style.css, app.js or data.js
 // so the new files get cached and old ones are cleaned up.
-const CACHE_VERSION = 'tokyo-pulse-v27';
+const CACHE_VERSION = 'tokyo-pulse-v28';
 
 // Cover thumbnails for the official-guide screen (the guides themselves are
 // on gotokyo.org). Best-effort, so a missing image never breaks install.

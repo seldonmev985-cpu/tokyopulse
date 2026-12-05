@@ -1222,3 +1222,23 @@ canvas#bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 .et-btn.main{background:rgba(255,170,0,0.2);border-color:rgba(255,170,0,0.6);color:#fff;}
 .et-btn i{font-size:13px;}
 .et-btn:active{transform:scale(0.95);}
+
+/* Get Around: detail pages split into parts (e.g. Luggage Storage / Send Luggage) */
+.ga-jump{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px;}
+.ga-jump-btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 8px;border-radius:12px;font:600 12.5px/1.2 'DM Sans',sans-serif;color:#ffd28f;background:rgba(255,170,0,0.10);border:1px solid rgba(255,170,0,0.35);cursor:pointer;}
+.ga-jump-btn span{font-size:16px;}
+.ga-jump-btn.send{color:#ff9ab3;background:rgba(255,51,102,0.10);border-color:rgba(255,51,102,0.38);}
+.ga-part{margin-top:22px;padding:14px 12px 12px;border-radius:18px;background:rgba(255,170,0,0.035);border:1px solid rgba(255,170,0,0.22);scroll-margin-top:76px;}
+.ga-part.send{background:rgba(255,51,102,0.04);border-color:rgba(255,51,102,0.28);}
+.ga-part-head{display:flex;align-items:center;gap:11px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.08);}
+.ga-part-ic{font-size:28px;line-height:1;}
+.ga-part-kanji{font-size:11px;letter-spacing:2px;color:#a0a0b0;}
+.ga-part-name{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;line-height:1.05;color:#ffd28f;}
+.ga-part.send .ga-part-name{color:#ff8aa3;}
+.ga-part .subsec-title{margin-top:12px;}
+.ga-part.send .subsec-title{color:#ff9ab3;border-bottom-color:rgba(255,51,102,0.3);}
+.ga-part.send .option-card{background:rgba(255,51,102,0.08);border-color:rgba(255,51,102,0.3);}
+.ga-part.send .option-name{color:#ff9ab3;}
+.ga-part.send .option-price{color:#ff9ab3;background:rgba(255,51,102,0.12);border-color:rgba(255,51,102,0.35);}
+.ga-part.send .link-btn{background:rgba(255,51,102,0.10);border-color:rgba(255,51,102,0.35);color:#ffc2d1;}
+.ga-part .tips-block{margin-top:10px;}
