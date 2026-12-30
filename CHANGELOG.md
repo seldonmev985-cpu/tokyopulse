@@ -4,6 +4,11 @@ El número de versión es el mismo que `CACHE_VERSION` en `sw.js`.
 En cada actualización hay que subir ese número para que los usuarios
 reciban el aviso de "nueva versión disponible".
 
+## v29 — 30 dic 2026
+- **Idioma al abrir.** En el móvil y la tableta sale el idioma del aparato, si
+  la app lo tiene; en el ordenador, inglés. Si alguien ya eligió idioma a
+  mano, se respeta.
+
 ## v28 — 5 dic 2026
 - **"Consigna de equipaje" pasa a "Consigna / Enviar equipaje"** (Luggage
   Storage / Send Luggage). Dentro hay dos partes bien separadas, cada una

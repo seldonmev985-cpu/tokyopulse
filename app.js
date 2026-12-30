@@ -29,7 +29,14 @@ const TP_LANGS=[
   {c:'ko',n:'한국어',f:'🇰🇷'},
   {c:'zh',n:'中文',f:'🇨🇳'}
 ];
-let TP_LANG=(function(){try{const v=localStorage.getItem('tp_lang');return TP_LANGS.some(l=>l.c===v)?v:'en';}catch(e){return 'en';}})();
+/* A language picked by hand wins. Otherwise phones and tablets use their own language and computers English. */
+let TP_LANG=(function(){
+  const ok=c=>TP_LANGS.some(l=>l.c===c);
+  try{const v=localStorage.getItem('tp_lang');if(ok(v))return v;}catch(e){}
+  const phone=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+  if(!phone)return 'en';
+  return [...(navigator.languages||[]),navigator.language||''].map(l=>l.slice(0,2).toLowerCase()).find(ok)||'en';
+})();
 const I18N={
 en:{
  "nav.home":"Home","nav.search":"Search","nav.ai":"AI","nav.me":"Me",
